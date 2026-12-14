@@ -1,0 +1,294 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import VideoEmbed from '../components/VideoEmbed.astro';
+
+const films = [
+  {
+    title: 'THE LAST PLIGHT',
+    type: 'vimeo' as const,
+    id: '196706048',
+    thumbnail: '/images/film-last-plight.webp',
+    duration: '25:32',
+    description: 'Take a rare glimpse into the lives of the Assyrians and Yezidis after the ISIS attacks in Iraq. "The Last Plight" is a documentary about the humanitarian crisis in Iraq after the horrific terrorist attacks of the Islamic State (IS or ISIS) on Iraq\'s 2nd largest city Mosul and the Nineveh Plains.',
+    credits: 'Director/Cinematographer/Editor: Sargon Saadi • Executive Producer: Sargon Rouel • Original Music: Stefano Maccarelli'
+  },
+  {
+    title: 'Silence After The Storm',
+    type: 'youtube' as const,
+    id: 'NbFEuV_aaJ8',
+    duration: null,
+    description: 'A reflective journey of nostalgia and discovery through the Assyrian genocide. In midst of an existential threat to the indigenous Assyrians by ISIS, the filmmaker travels back to his ancestral homeland, Syria, on a journey of nostalgia and discovery.',
+    distribution: 'Available on Amazon Prime, Tubi TV, and Google Play'
+  },
+  {
+    title: 'Gilgamesh',
+    type: 'vimeo' as const,
+    id: '55892892',
+    thumbnail: '/images/film-gilgamesh.webp',
+    duration: '07:07',
+    description: 'The film captures the internal thoughts of King Gilgamesh while his only friend, Enkidu, falls silent between his arms. This short film is inspired by the great Epic Poem of Gilgamesh which is the oldest literature known to man.',
+    credits: 'Director: Joseph Dankha • Cinematographer: Sargon Saadi • Shot on 35mm film in Chicago, 2011'
+  },
+  {
+    title: 'CUNEIFORM GRAFFITI',
+    type: 'youtube' as const,
+    id: 'JyuLOZbRr1k',
+    duration: null,
+    description: 'Starring Beneil Dariush, Achour Esho, Sargon Saadi, Steve Oshana & Nuri Kino with A Demand For Action. Music written and performed by Rachel Sarah Thomas and Diana Younan Odisho.',
+    credits: 'Concept by: Dennis Joseph and Rachel Sarah Thomas • Directed by: Dennis Joseph'
+  },
+  {
+    title: 'GISHRU ܓܫܪܐ | The Documentary',
+    type: 'youtube' as const,
+    id: 'jcjQTFqKLn0',
+    duration: '23:08',
+    description: 'A group of Assyrian youth from around the world decide to create an annual trip to the homeland. This film follows their journey to Iraq that takes them deep into their roots while experiencing both the hopeful reality and the harsh.',
+    credits: 'Director: Sargon Saadi'
+  },
+  {
+    title: '"Moodeewit at" Marina Benjamin',
+    type: 'youtube' as const,
+    id: 'TtkuKZXBClg',
+    duration: null,
+    description: 'Official film featuring Marina Benjamin.',
+  },
+  {
+    title: 'Simele: The Aftermath of a Massacre',
+    type: 'youtube' as const,
+    id: 'JI6hzDOmNt8',
+    duration: null,
+    description: 'Documentary examining the aftermath of the Simele massacre.',
+  },
+  {
+    title: 'Cinematography Demo Reel',
+    type: 'youtube' as const,
+    id: 'U_89IE_c2_E',
+    duration: null,
+    description: 'A showcase of cinematography work by Sargon Saadi.',
+  }
+];
+---
+
+<BaseLayout title="Films | Sargon Saadi" description="Documentary films and cinematography work by Sargon Saadi">
+  <section class="page-header">
+    <h1>Films</h1>
+  </section>
+  
+  <section class="films-grid">
+    {films.map((film) => (
+      <article class="film-card">
+        <div class="video-container">
+          <VideoEmbed 
+            type={film.type} 
+            id={film.id} 
+            title={film.title}
+            thumbnail={film.thumbnail}
+          />
+          {film.duration && <span class="duration">{film.duration}</span>}
+        </div>
+        <div class="film-info">
+          <h3>{film.title}</h3>
+          <p class="description">{film.description}</p>
+          {film.credits && <p class="credits">{film.credits}</p>}
+          {film.distribution && <p class="distribution">{film.distribution}</p>}
+        </div>
+      </article>
+    ))}
+  </section>
+  
+  <section class="featured-link">
+    <a href="/mystery" class="feature-card">
+      <img src="/images/mystery-thumb.webp" alt="Mystery of the Flower" loading="lazy" />
+      <div class="feature-overlay">
+        <h2>Mystery of the Flower</h2>
+        <p>A fantasy short film based on a poem by the late poet Saad Saadi</p>
+        <span class="badge">Learn More →</span>
+      </div>
+    </a>
+  </section>
+  
+  <section class="soundtracks">
+    <h2>Soundtracks</h2>
+    <div class="soundtrack-list">
+      <div class="soundtrack-item">
+        <h3>"Silence After The Storm" Music</h3>
+        <p>by MALIK GAWRIEH and EDWIN ELIAH</p>
+      </div>
+      <div class="soundtrack-item">
+        <h3>"The Last Plight" Music</h3>
+        <p>by STEFANO MACCABELLI</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-header {
+    padding: 8rem 2rem 4rem;
+    text-align: center;
+  }
+  
+  .page-header h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 400;
+    letter-spacing: 0.1em;
+  }
+  
+  .films-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem 4rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 3rem;
+  }
+  
+  .film-card {
+    background: rgba(255,255,255,0.02);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  
+  .video-container {
+    position: relative;
+  }
+  
+  .duration {
+    position: absolute;
+    bottom: 1rem;
+    right: 1rem;
+    background: rgba(0,0,0,0.8);
+    padding: 0.25rem 0.5rem;
+    font-size: 0.8rem;
+    border-radius: 2px;
+    pointer-events: none;
+  }
+  
+  .film-info {
+    padding: 1.5rem;
+  }
+  
+  .film-info h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+  
+  .description {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    font-weight: 200;
+    line-height: 1.6;
+    margin-bottom: 0.75rem;
+  }
+  
+  .credits, .distribution {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.5);
+    font-style: italic;
+  }
+  
+  .distribution {
+    color: var(--color-accent);
+    font-style: normal;
+    font-weight: 400;
+  }
+  
+  .featured-link {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+  
+  .feature-card {
+    display: block;
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  
+  .feature-card img {
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+  
+  .feature-card:hover img {
+    transform: scale(1.05);
+  }
+  
+  .feature-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 2rem;
+    background: linear-gradient(transparent, rgba(0,0,0,0.9));
+  }
+  
+  .feature-overlay h2 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .feature-overlay p {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+  }
+  
+  .badge {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--color-accent);
+    color: var(--color-accent);
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+  }
+  
+  .feature-card:hover .badge {
+    background: var(--color-accent);
+    color: #000;
+  }
+  
+  .soundtracks {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+    text-align: center;
+  }
+  
+  .soundtracks h2 {
+    font-size: 1.5rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    margin-bottom: 2rem;
+  }
+  
+  .soundtrack-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 3rem;
+  }
+  
+  .soundtrack-item h3 {
+    font-size: 1rem;
+    font-weight: 400;
+    margin-bottom: 0.5rem;
+  }
+  
+  .soundtrack-item p {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    font-weight: 200;
+  }
+  
+  @media (max-width: 768px) {
+    .films-grid {
+      grid-template-columns: 1fr;
+      padding: 0 1rem 3rem;
+    }
+  }
+</style>

@@ -1,0 +1,144 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Contact | Sargon Saadi" description="Get in touch with Sargon Saadi for cinematography and filmmaking inquiries.">
+  <section class="contact">
+    <div class="container">
+      <h1>Contact</h1>
+      <p class="intro">For cinematography inquiries, collaborations, or general questions, please reach out via email.</p>
+      
+      <a href="mailto:sargonsaadi@gmail.com" class="email-link">
+        <span class="label">Email</span>
+        <span class="address">sargonsaadi@gmail.com</span>
+      </a>
+      
+      <div class="social">
+        <p>Connect on social media:</p>
+        <div class="social-links">
+          <a href="https://www.imdb.com/name/nm4420960/" target="_blank" rel="noopener noreferrer" class="social-link">
+            <img src="/images/icon-imdb.png" alt="" width="32" height="32" />
+            <span>IMDb</span>
+          </a>
+          <a href="https://www.instagram.com/sargonsaadi/" target="_blank" rel="noopener noreferrer" class="social-link">
+            <img src="/images/icon-instagram.png" alt="" width="32" height="32" />
+            <span>Instagram</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact {
+    min-height: calc(100vh - 200px);
+    display: flex;
+    align-items: center;
+    padding: 8rem 2rem;
+  }
+  
+  .container {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  
+  h1 {
+    font-size: 2.5rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    margin-bottom: 1.5rem;
+  }
+  
+  .intro {
+    color: var(--color-text-muted);
+    font-weight: 200;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 3rem;
+  }
+  
+  .email-link {
+    display: inline-block;
+    padding: 2rem 3rem;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    margin-bottom: 4rem;
+  }
+  
+  .email-link:hover {
+    border-color: var(--color-accent);
+    background: rgba(255,255,255,0.02);
+    opacity: 1;
+  }
+  
+  .label {
+    display: block;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--color-text-muted);
+    margin-bottom: 0.5rem;
+  }
+  
+  .address {
+    display: block;
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--color-accent);
+  }
+  
+  .social p {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .social-links {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+  }
+  
+  .social-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.5rem;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 4px;
+    transition: all 0.3s ease;
+  }
+  
+  .social-link:hover {
+    border-color: rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.02);
+    opacity: 1;
+  }
+  
+  .social-link span {
+    font-size: 0.9rem;
+  }
+  
+  @media (max-width: 480px) {
+    .email-link {
+      padding: 1.5rem 2rem;
+      width: 100%;
+    }
+    
+    .address {
+      font-size: 1.1rem;
+    }
+    
+    .social-links {
+      flex-direction: column;
+      gap: 1rem;
+    }
+    
+    .social-link {
+      justify-content: center;
+    }
+  }
+</style>

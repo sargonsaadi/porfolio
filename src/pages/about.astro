@@ -1,0 +1,192 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="About | Sargon Saadi" description="Sargon Saadi is an Assyrian film director and cinematographer based in Los Angeles.">
+  <section class="hero">
+    <div class="hero-bg"></div>
+  </section>
+  
+  <section class="bio">
+    <div class="container">
+      <div class="bio-content">
+        <div class="profile-image">
+          <img src="/images/profile.webp" alt="Sargon Saadi" loading="lazy" />
+        </div>
+        <div class="bio-text">
+          <h1>About</h1>
+          <p>Born and raised in Syria, <strong>Sargon Saadi</strong> is an Assyrian film director based in Los Angeles. He studied cinematography at Columbia College Chicago where he graduated with a BA in Film in 2011.</p>
+          <p>Sargon has worked on numerous projects ranging from independent films to big budget productions.</p>
+          <p>After the turmoil in the Middle East, he turned his focus to documentaries, producing several films in Turkey, Iraq, and his native Syria, dedicated to raising awareness about the persecution of ethnic and religious minorities.</p>
+          <p>His latest film <a href="https://www.amazon.com/gp/video/detail/B07Q7P3ZSB/" target="_blank" rel="noopener noreferrer">"Silence After The Storm"</a> got distribution on <a href="https://www.amazon.com/gp/video/detail/B07Q7P3ZSB/" target="_blank" rel="noopener noreferrer">Amazon Prime</a>, <a href="https://tubitv.com/movies/489469/silence-after-the-storm" target="_blank" rel="noopener noreferrer">Tubi TV</a>, and <a href="https://play.google.com/store/movies/details?id=5qfkYd_7G8M" target="_blank" rel="noopener noreferrer">Google Play</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section class="work-highlights">
+    <div class="container">
+      <h2>Selected Work</h2>
+      <div class="highlights-grid">
+        <a href="/mystery" class="highlight-card">
+          <img src="/images/mystery-thumb.webp" alt="Mystery of the Flower" loading="lazy" />
+          <div class="highlight-info">
+            <h3>Mystery of the Flower</h3>
+            <p>Fantasy Short Film</p>
+          </div>
+        </a>
+        <a href="/films" class="highlight-card">
+          <img src="/images/gilgamesh-thumb.webp" alt="Gilgamesh" loading="lazy" />
+          <div class="highlight-info">
+            <h3>Gilgamesh</h3>
+            <p>Short Film • Cinematographer</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    height: 50vh;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.6)), url('/images/about-hero.webp');
+    background-size: cover;
+    background-position: center top;
+  }
+  
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+  
+  .bio {
+    padding: 5rem 0;
+  }
+  
+  .bio-content {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  
+  .profile-image {
+    position: relative;
+    margin-top: -150px;
+  }
+  
+  .profile-image img {
+    width: 100%;
+    border-radius: 4px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+  }
+  
+  .bio-text h1 {
+    font-size: 2rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    margin-bottom: 2rem;
+  }
+  
+  .bio-text p {
+    color: var(--color-text-muted);
+    font-weight: 200;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+  }
+  
+  .bio-text strong {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+  
+  .bio-text a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  
+  .bio-text a:hover {
+    opacity: 1;
+    text-decoration-thickness: 2px;
+  }
+  
+  .work-highlights {
+    padding: 5rem 0;
+    background: rgba(255,255,255,0.02);
+  }
+  
+  .work-highlights h2 {
+    font-size: 1.5rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    margin-bottom: 2rem;
+    text-align: center;
+  }
+  
+  .highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+  }
+  
+  .highlight-card {
+    display: block;
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    background: rgba(0,0,0,0.3);
+  }
+  
+  .highlight-card img {
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+  
+  .highlight-card:hover img {
+    transform: scale(1.05);
+  }
+  
+  .highlight-info {
+    padding: 1.5rem;
+  }
+  
+  .highlight-info h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+  
+  .highlight-info p {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    font-weight: 200;
+  }
+  
+  @media (max-width: 768px) {
+    .bio-content {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    
+    .profile-image {
+      max-width: 250px;
+      margin: -100px auto 0;
+    }
+    
+    .bio-text {
+      text-align: center;
+    }
+  }
+</style>

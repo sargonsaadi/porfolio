@@ -1,0 +1,293 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import VideoEmbed from '../components/VideoEmbed.astro';
+
+const screenshots = [
+  { src: '/images/mystery-ss-1.webp', alt: 'Penelope Yanez in Mystery of the Flower' },
+  { src: '/images/mystery-ss-2.webp', alt: 'Jay Abdo in Mystery of the Flower' },
+  { src: '/images/mystery-ss-3.webp', alt: 'Jay Abdo in Mystery of the Flower' },
+  { src: '/images/mystery-ss-4.webp', alt: 'Assyrian Tree of Life in the film' },
+  { src: '/images/mystery-ss-5.webp', alt: 'Scene from Mystery of the Flower' },
+];
+
+const festivals = [
+  { src: '/images/fest-riff.webp', alt: 'RIFF Film Festival' },
+  { src: '/images/fest-arab.webp', alt: 'Arab Film Festival' },
+  { src: '/images/fest-3.webp', alt: 'Film Festival Selection' },
+  { src: '/images/fest-hollywood.webp', alt: 'Hollywood Short Film Festival' },
+];
+---
+
+<BaseLayout 
+  title="Mystery of the Flower | Sargon Saadi" 
+  description="A fantasy short film based on a poem by the late Syrian-Assyrian poet Saad Saadi, starring Jay Abdo."
+  image="/images/mystery-poster.webp"
+>
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Mystery of the Flower</h1>
+      <p class="subtitle">Unraveling life's deepest truths</p>
+    </div>
+  </section>
+  
+  <section class="intro">
+    <div class="container">
+      <p class="tagline">Haunted by a fleeting bloom, a poet drifts into a dreamlike journey—toward beauty, loss, and the edge of truth</p>
+      <p class="starring">Starring <strong>Jay Abdo</strong>, "Mystery of the Flower" is based on a profound Arabic poem, written by the late Syrian-Assyrian poet Saad Saadi.</p>
+    </div>
+  </section>
+  
+  <section class="trailer">
+    <div class="container">
+      <VideoEmbed 
+        type="youtube" 
+        id="MEM7vD0MLjs" 
+        title="Mystery of the Flower Trailer"
+      />
+    </div>
+  </section>
+  
+  <section class="gallery">
+    <div class="container">
+      <h2>Screenshots</h2>
+      <div class="gallery-grid">
+        {screenshots.map((img) => (
+          <figure>
+            <img src={img.src} alt={img.alt} loading="lazy" />
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+  
+  <section class="why-section">
+    <div class="container two-col">
+      <div class="text-content">
+        <h2>Why I made this film</h2>
+        <p>"Mystery of the Flower" is my love letter to my late uncle, Saad Saadi. Known to those close to him as an incredibly creative and an intensely private individual, Saadi led a quiet life devoted to the pursuit of knowledge and linguistic discoveries. Despite leaving behind a treasure trove of literary works in Arabic and Syriac, much of it remains unpublished.</p>
+        <p>To honor his legacy, I want to help the world recognize his genius through this short film, into which I've poured my heart and soul.</p>
+        <p class="signature">—Sargon Saadi, film director</p>
+      </div>
+      <div class="poster">
+        <img src="/images/mystery-poster.webp" alt="Mystery of the Flower Poster" loading="lazy" />
+      </div>
+    </div>
+  </section>
+  
+  <section class="poet-section">
+    <div class="container two-col reverse">
+      <div class="poet-image">
+        <img src="/images/saad-saadi.webp" alt="Saad Saadi - The Poet" loading="lazy" />
+      </div>
+      <div class="text-content">
+        <h2>The Poet</h2>
+        <p>Saad Saadi, born in 1953 in the small town of Derbasieh, Syria, was a gifted and imaginative writer and poet. Known for his profound creativity, he authored a groundbreaking book that traced the roots of the Mardini dialect of Arabic back to the ancient Syriac language, shedding light on the rich linguistic heritage of the region.</p>
+        <p>Saadi translated the Bible into the Mardini dialect—a version that is now officially adopted by the church worldwide. Additionally, he published an encyclopedia of the Middle East, among other important publications.</p>
+        <p>Recently, a collection of his most extraordinary poems has been published, showcasing his philosophy and remarkable talent.</p>
+      </div>
+    </div>
+  </section>
+  
+  <section class="festivals">
+    <div class="container">
+      <h2>Film Festivals</h2>
+      <div class="festivals-grid">
+        {festivals.map((fest) => (
+          <figure>
+            <img src={fest.src} alt={fest.alt} loading="lazy" />
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), url('/images/mystery-hero.webp');
+    background-size: cover;
+    background-position: center;
+    text-align: center;
+    padding: 2rem;
+  }
+  
+  .hero h1 {
+    font-size: clamp(2rem, 6vw, 4rem);
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+  }
+  
+  .subtitle {
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    font-weight: 200;
+    color: var(--color-text-muted);
+    font-style: italic;
+  }
+  
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+  
+  .intro {
+    padding: 5rem 0;
+    text-align: center;
+  }
+  
+  .tagline {
+    font-size: 1.3rem;
+    font-weight: 200;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .starring {
+    color: var(--color-text-muted);
+    font-size: 1rem;
+  }
+  
+  .starring strong {
+    color: var(--color-text);
+  }
+  
+  .trailer {
+    padding: 0 0 5rem;
+  }
+  
+  .gallery {
+    padding: 5rem 0;
+    background: rgba(255,255,255,0.02);
+  }
+  
+  .gallery h2, .why-section h2, .poet-section h2, .festivals h2 {
+    font-size: 1.5rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    margin-bottom: 2rem;
+    text-align: center;
+  }
+  
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+  
+  .gallery-grid figure {
+    margin: 0;
+    overflow: hidden;
+    border-radius: 4px;
+  }
+  
+  .gallery-grid img {
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+  
+  .gallery-grid figure:hover img {
+    transform: scale(1.05);
+  }
+  
+  .why-section, .poet-section {
+    padding: 5rem 0;
+  }
+  
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  
+  .two-col.reverse {
+    direction: rtl;
+  }
+  
+  .two-col.reverse > * {
+    direction: ltr;
+  }
+  
+  .text-content h2 {
+    text-align: left;
+  }
+  
+  .text-content p {
+    color: var(--color-text-muted);
+    font-weight: 200;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+  }
+  
+  .signature {
+    font-style: italic;
+    color: var(--color-text);
+    margin-top: 2rem;
+  }
+  
+  .poster img, .poet-image img {
+    width: 100%;
+    border-radius: 4px;
+  }
+  
+  .festivals {
+    padding: 5rem 0;
+    background: rgba(255,255,255,0.02);
+  }
+  
+  .festivals-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+  }
+  
+  .festivals-grid figure {
+    margin: 0;
+    flex: 0 0 auto;
+  }
+  
+  .festivals-grid img {
+    height: 120px;
+    width: auto;
+    filter: grayscale(50%);
+    transition: filter 0.3s ease;
+  }
+  
+  .festivals-grid figure:hover img {
+    filter: grayscale(0%);
+  }
+  
+  @media (max-width: 768px) {
+    .two-col {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    
+    .two-col.reverse {
+      direction: ltr;
+    }
+    
+    .poster {
+      order: -1;
+    }
+    
+    .gallery-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .festivals-grid img {
+      height: 80px;
+    }
+  }
+</style>
