@@ -4,9 +4,18 @@ import VideoEmbed from '../components/VideoEmbed.astro';
 
 const films = [
   {
+    title: 'Mystery of the Flower',
+    type: 'youtube' as const,
+    id: 'MEM7vD0MLjs',
+    thumbnail: '/images/mystery-thumb.webp',
+    duration: null,
+    description: 'Haunted by a fleeting bloom, a poet drifts into a dreamlike journey—toward beauty, loss, and the edge of truth. A fantasy short film based on a profound Arabic poem by the late Syrian-Assyrian poet Saad Saadi, starring Jay Abdo.',
+    credits: 'Director/Cinematographer: Sargon Saadi'
+  },
+  {
     title: 'THE LAST PLIGHT',
     type: 'vimeo' as const,
-    id: '196706048',
+    id: '112613760',
     thumbnail: '/images/film-last-plight.webp',
     duration: '25:32',
     description: 'Take a rare glimpse into the lives of the Assyrians and Yezidis after the ISIS attacks in Iraq. "The Last Plight" is a documentary about the humanitarian crisis in Iraq after the horrific terrorist attacks of the Islamic State (IS or ISIS) on Iraq\'s 2nd largest city Mosul and the Nineveh Plains.',
@@ -23,7 +32,7 @@ const films = [
   {
     title: 'Gilgamesh',
     type: 'vimeo' as const,
-    id: '55892892',
+    id: '48042492',
     thumbnail: '/images/film-gilgamesh.webp',
     duration: '07:07',
     description: 'The film captures the internal thoughts of King Gilgamesh while his only friend, Enkidu, falls silent between his arms. This short film is inspired by the great Epic Poem of Gilgamesh which is the oldest literature known to man.',
